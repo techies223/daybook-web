@@ -1,6 +1,6 @@
-# Daybook Web
+# Orion — Personal Workspace
 
-A static demonstration of a daily task manager, workflow checklists and inventory-report formatter. All sample names and quantities are fictional. Public demo changes are temporary and never reach a database.
+A personal workspace with separate project, learning, career and operations dashboards and a daily task manager, workflow checklists and inventory-report formatter. All sample names and quantities are fictional. Public demo changes are temporary and never reach a database.
 
 ## Run locally
 Use Node.js and run `npm install`, `npm run build`, and `npm run serve`. Open http://localhost:8000. Run `npm test` for mock sync tests.
