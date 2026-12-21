@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.backup.json
+daybook-backup-*.json
+.DS_Store
+
+private-setup.json
