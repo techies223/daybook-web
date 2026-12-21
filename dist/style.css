@@ -140,3 +140,57 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .swipe-hint{display:none}
 @media(max-width:900px) and (pointer:coarse){.swipe-hint{display:block;font-size:.67rem;text-align:center;color:#aab7c7;padding:0 0 7px;margin-top:-5px;letter-spacing:.02em}.pagehead,.workspace-grid,.cards,.links{touch-action:pan-y pinch-zoom}}
+
+/* Orion glass dashboard — minimal typography, subtle translucent panels, genuine counts. */
+main:has(.dashboard-home){background:radial-gradient(ellipse at 75% 12%,#2b304a42 0,transparent 58%);max-width:1150px}
+.dashboard-home{animation:orion-enter .3s ease-out both}
+@keyframes orion-enter{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.dashboard-greeting{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:28px 0 20px}
+.dashboard-greeting h1{font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;letter-spacing:-.07em;font-weight:720;margin:6px 0 8px}
+.dashboard-greeting h1 span{color:#dfc58e}
+.dashboard-greeting p:not(.eyebrow){font-size:.95rem;color:#aab7c7}
+.dashboard-greeting .btn{border-radius:999px;font-size:.86rem;padding:10px 15px}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;border:1px solid #414b60;background:linear-gradient(125deg,#29334a9c,#1a223299);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-radius:20px;box-shadow:0 10px 36px #0003;margin-bottom:24px}
+.glass-metric{min-width:0;border-radius:13px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.glass-metric+ .glass-metric{border-left:1px solid #45516b;border-radius:0;padding-left:20px}
+.glass-metric>span{font-weight:650;color:#bac7d8;font-size:.79rem}
+.glass-metric strong{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.085em;line-height:1.03;color:#f0f2f7;font-variant-numeric:tabular-nums}
+.glass-metric small{font-size:.73rem;color:#b1bdcd;line-height:1.3}
+.glass-metric:hover{background:#ffffff08}
+.dashboard-attention{font-size:.82rem;color:#efbd92;margin:-12px 0 16px}
+.dashboard-home .workspace-section{margin:0 0 22px}
+.dashboard-home .workspace-section h2{font-size:1.03rem;letter-spacing:-.025em;color:#dbe4ef;font-weight:650}
+.dashboard-home .workspace-grid{grid-template-columns:1fr;gap:0;background:#182132ac;border:1px solid #39465a;border-radius:17px;overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.dashboard-home .workspace-card{display:flex;min-height:60px;margin:0;gap:10px;flex-wrap:nowrap;align-items:center;align-content:normal;background:transparent;border:0;border-radius:0;padding:12px 17px;box-shadow:none}
+.dashboard-home .workspace-card+.workspace-card{border-top:1px solid #334057}
+.dashboard-home .workspace-card:first-child{grid-column:auto;background:#2b344970;color:#e8ecf6}
+.dashboard-home .workspace-card:hover{background:#c5d1eb12}
+.dashboard-home .workspace-mark{display:none}
+.dashboard-home .workspace-copy,.dashboard-home .workspace-card:not(:first-child) .workspace-copy{display:flex;flex:1 1 auto;min-width:0;order:0;align-items:center;justify-content:space-between;gap:16px}
+.dashboard-home .workspace-copy strong{font-weight:620;line-height:1.3;font-size:1rem}
+.dashboard-home .workspace-copy small,.dashboard-home .workspace-card:first-child .workspace-copy small{display:none}
+.dashboard-home .workspace-meta{font-size:.72rem;letter-spacing:0;text-transform:none;color:#b3bfd0;font-weight:500;white-space:nowrap;margin:0}
+.dashboard-home .workspace-card:first-child .workspace-meta{color:#ddc48b}
+.dashboard-home .workspace-arrow,.dashboard-home .workspace-card:not(:first-child) .workspace-arrow{margin-left:0;font-size:1.35rem;line-height:1;color:#8a9bb1}
+.dashboard-home .workspace-card:first-child .workspace-arrow{color:#d9c28d}
+.dashboard-home .panel{background:#171f2cb0;border:1px solid #364255;border-radius:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media(max-width:600px){
+ .dashboard-greeting{padding:16px 0 15px;gap:10px}
+ .dashboard-greeting h1{font-size:2.3rem}
+ .dashboard-greeting p:not(.eyebrow){font-size:.78rem;line-height:1.35}
+ .dashboard-greeting .btn{min-height:44px;font-size:.77rem;padding:9px 12px}
+ .dashboard-metrics{padding:7px;gap:0;border-radius:17px;margin-bottom:18px}
+ .glass-metric{padding:9px 7px;gap:4px}
+ .glass-metric+.glass-metric{padding-left:9px}
+ .glass-metric strong{font-size:2rem}
+ .glass-metric>span{font-size:.72rem}
+ .glass-metric small{font-size:.64rem;line-height:1.22}
+ .dashboard-home .workspace-section{margin-bottom:16px}
+ .dashboard-home .workspace-card{min-height:57px;padding:10px 12px;gap:7px}
+ .dashboard-home .workspace-copy,.dashboard-home .workspace-card:not(:first-child) .workspace-copy{gap:7px}
+ .dashboard-home .workspace-copy strong{font-size:.9rem;line-height:1.25}
+ .dashboard-home .workspace-meta{font-size:.67rem;white-space:normal;text-align:right;max-width:38%}
+ .dashboard-home .workspace-card:first-child .workspace-meta{display:none}
+ .dashboard-home .panel{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){.dashboard-home{animation:none}}
