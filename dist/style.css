@@ -137,3 +137,6 @@ dialog{color:var(--text);background:#182130;border-color:#37465b}dialog::backdro
 .login-page summary{color:#dfc58e}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#e3d0a3}
 @media(max-width:900px){aside{background:#121823;box-shadow:0 3px 20px #0006}nav a[aria-current]{border-color:#43516a}}
+
+.swipe-hint{display:none}
+@media(max-width:900px) and (pointer:coarse){.swipe-hint{display:block;font-size:.67rem;text-align:center;color:#aab7c7;padding:0 0 7px;margin-top:-5px;letter-spacing:.02em}.pagehead,.workspace-grid,.cards,.links{touch-action:pan-y pinch-zoom}}
