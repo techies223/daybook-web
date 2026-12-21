@@ -95,3 +95,45 @@
 }
 @media(max-width:350px){.workspace-card{padding:10px}.workspace-card .workspace-meta{font-size:.61rem}.links{grid-template-columns:1fr}.cards{gap:4px}.stat{padding:9px 5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Orion midnight — accessible contrast, subtle gold and ink-blue surfaces. */
+:root{color-scheme:dark;--bg:#0c1017;--panel:#151b25;--panel2:#1b2330;--field:#0f1520;--text:#e9edf4;--muted:#aab7c7;--rule:#303b4b;--green:#dfc58e;--white:#151b25;color:var(--text);background:var(--bg)}
+body{color:var(--text);background:var(--bg)}
+aside{background:#121823;border-color:var(--rule);box-shadow:0 2px 18px #0005}
+.brand{color:#f2eee5}.brand small,.side-note span{color:var(--muted)}
+nav a{color:#abb9ca;border-color:transparent}
+nav a[aria-current]{background:#263045;color:#f0d8a5;border-color:#43516a}
+nav a:hover{background:#202b3c;color:#f2d7a1}
+.top{color:var(--muted);border-color:var(--rule)}
+#sync-status,.eyebrow{color:#b7d3c4}
+.card,.links a,.workspace-card{background:var(--panel);border-color:var(--rule);color:var(--text)}
+.workspace-card:hover,.links a:hover{border-color:#77859b;box-shadow:0 5px 18px #0005}
+.workspace-card:first-child{background:linear-gradient(115deg,#222944,#151b2b);border-color:#4a4f62;color:#faf1dc}
+.workspace-mark{background:#263243;color:#cbd8ed}
+.workspace-card:first-child .workspace-mark{background:#38384b;color:#f0d398}
+.workspace-card:first-child small{color:#c3cbd9}
+.workspace-meta,.workspace-arrow{color:#b9c9d9}
+.workspace-card:first-child .workspace-meta,.workspace-card:first-child .workspace-arrow{color:#e4c589}
+.btn{background:#dfc58e;color:#12151c;border-color:#dfc58e;box-shadow:none}
+.btn:hover{background:#efd5a1;color:#12151c}
+.quiet{background:#1a2432;color:#e6d0a1;border-color:#3a485c}
+.quiet:hover{background:#283447;color:#f8e0ae}
+button:disabled{opacity:.48;cursor:not-allowed}
+input,select,textarea{background:var(--field);color:var(--text);border-color:#3b4c60}
+input::placeholder,textarea::placeholder{color:#8896a8;opacity:1}
+input[type="checkbox"]{accent-color:#dfc58e}
+label,.rowgrid label,.countrow label,.delivery-row label{color:#bac7d5}
+.task .done{color:#8390a1}.badge{background:#253746;color:#c6e1d7}
+.late,.danger{color:#ffb1a3}.late{background:#40272a}.quiet.danger{color:#ffb1a3}
+.stat strong,.back-link,.reminder a{color:#dfc58e}
+.progress{background:#293546}.progress span{background:#84b7a4}
+.workflow ol,.head>a{color:#becbdb}
+.warning{background:#392e20;color:#f2d6a0;border:1px solid #67543b}
+.bale-result{background:var(--field);color:var(--text);border-color:var(--rule)}
+dialog{color:var(--text);background:#182130;border-color:#37465b}dialog::backdrop{background:#05070bbd}
+#toast{background:#dfc58e;color:#14171e}
+.sr:focus{background:var(--panel);color:var(--text)}
+.login-page .card{background:#151b25;border-color:#303b4b;box-shadow:0 12px 45px #0006}
+.login-page summary{color:#dfc58e}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#e3d0a3}
+@media(max-width:900px){aside{background:#121823;box-shadow:0 3px 20px #0006}nav a[aria-current]{border-color:#43516a}}
