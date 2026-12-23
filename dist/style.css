@@ -194,3 +194,22 @@ main:has(.dashboard-home){background:radial-gradient(ellipse at 75% 12%,#2b304a4
  .dashboard-home .panel{border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){.dashboard-home{animation:none}}
+
+/* Notes: a clean composing canvas within the existing Orion theme. */
+.notes-layout{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:14px;align-items:start}
+.notes-list,.notes-canvas{min-width:0;padding:16px}
+.notes-list h2{font-size:1rem}
+.note-list-item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--text);padding:11px 12px;margin:4px 0;border-radius:9px;white-space:normal;overflow-wrap:anywhere}
+.note-list-item.active{background:#283447;border-color:#45516a;color:#e6d0a1}
+.note-list-item strong,.note-list-item small{display:block}.note-list-item small{font-size:.78rem;color:#aab7c7;margin-top:3px}
+.notes-canvas-head{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.notes-canvas-head input{font-size:1.3rem;font-weight:650;letter-spacing:-.025em;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:10px 0}
+.notes-canvas-head .actions,.notes-toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.notes-toolbar{padding:8px 0 11px;border-bottom:1px solid var(--rule)}
+.notes-toolbar .quiet{font-size:.79rem;padding:7px 11px}
+#note-body{width:100%;min-height:420px;font:inherit;line-height:1.65;resize:vertical;margin-top:12px;background:var(--field);padding:16px;white-space:pre-wrap}
+.notes-readable{min-height:420px;padding:16px 4px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+.notes-readable h2,.notes-readable h3,.notes-readable h4{margin:12px 0 4px}
+.notes-status{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:#aab7c7;padding-top:10px}
+.notes-empty{padding:48px 12px;text-align:center}.notes-empty p{color:#aab7c7;margin:8px 0 18px}
+@media(max-width:900px){.notes-layout{grid-template-columns:1fr}.notes-list{max-height:210px;overflow:auto}.notes-canvas-head .actions .quiet,.notes-toolbar .quiet{min-height:44px}.notes-canvas{padding:13px}#note-body,.notes-readable{min-height:55vh}#note-body{font-size:16px;padding:12px}.notes-status{flex-wrap:wrap}}

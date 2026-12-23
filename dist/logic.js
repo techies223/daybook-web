@@ -1,3 +1,4 @@
+import {validNotes} from './notes.js';
 export const parties=[['Atlas Demo Textiles','40s','40/2'],['Boreal Demo Yarns','40s','40/2'],['Cedar Demo Mills','40s','40/2'],['Delta Demo Supply','40s','40/2'],['Elm Demo Fabrics','40s','40/2'],['Fern Demo Trading','40s','40/2'],['Grove Demo Textiles','40s','40/2'],['Harbor Demo Yarns','49s','49/2'],['Indigo Demo Mills','49/1','49/2'],['Juniper Demo Trading','57s','57/2'],['Kite Demo Supply','62s','62/2'],['Lumen Demo Yarns','72s','72/2']];
 export const singles=["40's","49s","62s","70's","72's"];
 export const doubles=['40/2','50/2'];
@@ -40,4 +41,4 @@ export function balePreview(o={}){
 }
 export function dueTasks(tasks,date){return tasks.filter(t=>!t.done&&(!t.due||t.due<=date))}
 export function launchWorkflow(tasks,workflow,date){const key=workflow.id+'@'+date;if(tasks.some(t=>t.runKey===key))return {tasks,added:0};const rows=workflow.steps.map((title,i)=>({id:key+'-'+i,title,area:workflow.area,due:date,done:false,notes:'',runKey:key}));return {tasks:[...tasks,...rows],added:rows.length}}
-export function validBackup(d){return d&&d.version===1&&Array.isArray(d.tasks)&&d.tasks.every(t=>typeof t.id==='string'&&typeof t.title==='string'&&typeof t.done==='boolean')&&Array.isArray(d.workflows)&&d.workflows.every(w=>typeof w.id==='string'&&typeof w.name==='string'&&Array.isArray(w.steps)&&w.steps.every(s=>typeof s==='string'))&&d.reports&&typeof d.reports==='object'&&!Array.isArray(d.reports)}
+export function validBackup(d){return d&&d.version===1&&(!Object.hasOwn(d,'notes')||validNotes(d.notes))&&Array.isArray(d.tasks)&&d.tasks.every(t=>typeof t.id==='string'&&typeof t.title==='string'&&typeof t.done==='boolean')&&Array.isArray(d.workflows)&&d.workflows.every(w=>typeof w.id==='string'&&typeof w.name==='string'&&Array.isArray(w.steps)&&w.steps.every(s=>typeof s==='string'))&&d.reports&&typeof d.reports==='object'&&!Array.isArray(d.reports)}

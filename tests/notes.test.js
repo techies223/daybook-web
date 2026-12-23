@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validNotes,formatNote,noteText,renderNotePreview} from '../dist/notes.js';
+import {validBackup} from '../dist/logic.js';
+import {readFileSync} from 'node:fs';
+const note={id:'fictional',title:'Test note',body:'# Plan\n**Build** and *learn*\n- [ ] Draft\n- [x] Test',updatedAt:'2026-01-01T00:00:00Z'};
+test('legacy backups remain valid and new notes validate',()=>{const v={version:1,tasks:[],workflows:[],reports:{}};assert.ok(validBackup(v));assert.ok(validBackup({...v,notes:[note]}));assert.equal(validBackup({...v,notes:[null]}),false);assert.equal(validNotes([note,note]),false)});
+test('copy/export strips emphasis and heading syntax without losing checklists',()=>{assert.equal(noteText(note),'Test note\n\nPlan\nBuild and learn\n☐ Draft\n☑ Test')});
+test('formatting supports selection, bullets, headings and numbered lists',()=>{assert.deepEqual(formatNote('Test',0,4,'bold'),{text:'**Test**',start:2,end:6});assert.equal(formatNote('one\ntwo',0,7,'number').text,'1. one\n2. two');assert.equal(formatNote('one',0,3,'check').text,'- [ ] one');assert.equal(formatNote('- one',0,5,'heading').text,'# one')});
+test('preview escapes pasted HTML rather than executing it',()=>{const clean=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html=renderNotePreview('# Title\n<img src=x onerror=alert(1)>\n**Bold**',clean);assert.match(html,/<h2>Title<\/h2>/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img/);assert.match(html,/<strong>Bold<\/strong>/)});
+test('notes are routed in the sidebar and included in backup warnings',()=>{const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');assert.match(source,/\['notes','Notes'\]/);assert.match(source,/notes:notesView/);assert.match(source,/workflows, reminders, notes and settings/);assert.match(source,/state\.notes\.unshift\(n\);selectedNote=n\.id;notePreview=false;persist\(\)/)});
