@@ -213,3 +213,30 @@ main:has(.dashboard-home){background:radial-gradient(ellipse at 75% 12%,#2b304a4
 .notes-status{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:#aab7c7;padding-top:10px}
 .notes-empty{padding:48px 12px;text-align:center}.notes-empty p{color:#aab7c7;margin:8px 0 18px}
 @media(max-width:900px){.notes-layout{grid-template-columns:1fr}.notes-list{max-height:210px;overflow:auto}.notes-canvas-head .actions .quiet,.notes-toolbar .quiet{min-height:44px}.notes-canvas{padding:13px}#note-body,.notes-readable{min-height:55vh}#note-body{font-size:16px;padding:12px}.notes-status{flex-wrap:wrap}}
+
+/* Spatial canvas, with the existing text documents retained under their own tab. */
+.notes-mode-switch{display:flex;gap:8px;margin:12px 0}
+.notes-mode-switch button[aria-pressed=true]{background:#2c394e;color:#f1d49b;border-color:#6b6047}
+.board-shell{display:flex;flex-direction:column;min-width:0;border:1px solid #39465a;border-radius:17px;background:#151c28;overflow:hidden}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #344053;background:#18212e}
+.board-title-controls,.board-actions,.board-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.board-title-controls{flex:1;min-width:0}.board-title-controls select{max-width:200px}.board-title-controls input{max-width:230px;min-width:140px}
+.board-title-controls input,.board-title-controls select{min-height:38px;padding:8px 10px;font-size:.9rem}
+.board-btn,.board-tool{min-height:38px;padding:8px 10px!important;font-size:.82rem;white-space:nowrap}
+.board-toolbar{padding:10px 12px;background:#151c28;border-bottom:1px solid #354253}
+.board-tool[aria-pressed=true]{background:#dfc58e;color:#14171e;border-color:#dfc58e}
+.board-colors{display:flex;gap:6px;align-items:center}
+.board-color{width:28px!important;height:28px!important;padding:0!important;min-height:0!important;border:2px solid transparent!important;border-radius:50%!important;background:var(--swatch)!important}
+.board-color[aria-pressed=true]{outline:2px solid #e5eefc;outline-offset:2px}
+.board-divider{width:1px;height:26px;background:#3f4a5f}
+.board-stage{position:relative;height:max(420px,65vh);overflow:hidden;background-color:#0d121a;background-image:radial-gradient(circle,#3c4757 1px,transparent 1px);background-size:24px 24px;touch-action:none}
+#board-surface{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.board-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;pointer-events:none}.board-empty p{color:#aab7c7}.board-empty button{pointer-events:auto;background:#dfc58e;color:#17202d}
+.board-zoom{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:6px;background:#1b2435ee;backdrop-filter:blur(12px);border:1px solid #46536a;border-radius:12px;padding:7px;box-shadow:0 5px 18px #0005}
+.board-zoom span{font-variant-numeric:tabular-nums;text-align:center;font-size:.8rem;min-width:44px}
+.board-hint{position:absolute;bottom:18px;right:14px;padding:7px 10px;background:#151d2bea;border-radius:8px;color:#bbc8d9;font-size:.79rem;pointer-events:none}
+.board-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;color:#aab7c7;font-size:.75rem}
+.board-expanded{position:fixed;inset:0;z-index:1100;border-radius:0;border:0;width:100vw;height:100dvh}.board-expanded .board-stage{height:auto;flex:1;min-height:0}
+@media(max-width:900px){.board-top{flex-direction:column;align-items:stretch;padding:9px}.board-title-controls,.board-actions{justify-content:flex-start}.board-title-controls input,.board-title-controls select{max-width:100%;flex:1 1 140px}.board-toolbar{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;padding:9px}.board-tool,.board-btn{min-height:43px}.board-colors{flex-shrink:0}.board-stage{height:58dvh;min-height:360px}.board-expanded .board-stage{height:auto;min-height:0}.board-hint{display:none}.board-footer span:last-child{display:none}.board-color{flex-shrink:0}}
+
+#toast{z-index:1200}

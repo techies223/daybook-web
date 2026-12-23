@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validBoards,bounds,zoomAt,moved,boardPlainText,shapeMarkup,wrapBoardText} from '../dist/boards.js';
+import {validBackup} from '../dist/logic.js';
+import {readFileSync} from 'node:fs';
+const n={id:'a',type:'text',color:'gold',x:20,y:40,text:'First idea'};
+const a={id:'b',type:'arrow',color:'blue',x:70,y:40,w:-60,h:30};
+const p={id:'p',type:'pen',color:'red',x:8,y:10,points:[[0,0],[20,-5]]};
+const b={id:'fictional',title:'Demo board',updatedAt:'2026-01-01T00:00:00Z',elements:[n,a,p]};
+test('legacy backups and private board payload coexist',()=>{const d={version:1,tasks:[],reports:{},workflows:[]};assert.ok(validBackup(d));assert.ok(validBackup({...d,boards:[b]}));assert.equal(validBackup({...d,boards:[{...b,elements:[{...n,color:'url(evil)'}]}]}),false);assert.equal(validBoards([b,b]),false);assert.equal(validBoards([{...b,elements:[{...n,x:Infinity}]}]),false)});
+test('zoom is centered on the selected mouse position',()=>{const v={x:20,y:40,z:1};const q=zoomAt(v,2,100,140);assert.equal((100-v.x)/v.z,(100-q.x)/q.z);assert.equal((140-v.y)/v.z,(140-q.y)/q.z);assert.equal(zoomAt(v,100,0,0).z,4)});
+test('drag moves without mutating the original and negative arrow geometry is bounded',()=>{assert.deepEqual(moved(a,5,10),{...a,x:75,y:50});assert.equal(a.x,70);assert.deepEqual(bounds(a),{x:10,y:40,w:60,h:30});assert.deepEqual(bounds(p),{x:8,y:5,w:20,h:5})});
+test('plain text copy preserves board text and excludes geometry',()=>{assert.equal(boardPlainText(b),'Demo board\n\nFirst idea');assert.equal(boardPlainText({...b,elements:[n,{...n,id:'c',text:'Second idea\nMore'}]}),'Demo board\n\nFirst idea\n\nSecond idea\nMore')});
+test('SVG output escapes text and uses only allowlisted colors',()=>{const html=shapeMarkup({...n,text:'<script>alert(1)</script>'},true);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);assert.match(html,/stroke-dasharray/);assert.equal(wrapBoardText('A B C',3).join('|'),'A B|C');assert.match(shapeMarkup(a),/marker-end="url\(#arr-blue\)"/);assert.match(shapeMarkup(p),/polyline/)});
+test('board is default, text notes retained, swipe excluded from board',()=>{const app=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');const gestures=readFileSync(new URL('../dist/gestures.js',import.meta.url),'utf8');assert.match(app,/notesMode='board'/);assert.match(app,/boards\.html\(\):documentsView\(\)/);assert.match(app,/boards\.mount\(\)/);assert.match(gestures,/\[data-board-surface\]/)});

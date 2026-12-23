@@ -19,7 +19,7 @@
     if (!isMobile() || workspace.hidden || event.touches.length !== 1 ||
         document.querySelector('dialog[open]')) return;
     const target = event.target instanceof Element ? event.target : null;
-    if (!target || target.closest('input, textarea, select, button, summary, dialog, [contenteditable], [role="slider"]')) return;
+    if (!target || target.closest('input, textarea, select, button, summary, dialog, [contenteditable], [data-board-surface], [role="slider"]')) return;
     const point = event.touches[0];
     // Preserve OS/browser back gestures at the very edges.
     if (point.clientX < 24 || point.clientX > window.innerWidth - 24) return;
