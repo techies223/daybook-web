@@ -16,10 +16,10 @@
   let start = null;
   main.addEventListener('touchstart', event => {
     start = null;
-    if (!isMobile() || workspace.hidden || event.touches.length !== 1 ||
+    if (!isMobile() || workspace.classList.contains('sidebar-open') || workspace.hidden || event.touches.length !== 1 ||
         document.querySelector('dialog[open]')) return;
     const target = event.target instanceof Element ? event.target : null;
-    if (!target || target.closest('input, textarea, select, button, summary, dialog, [contenteditable], [data-board-surface], [role="slider"]')) return;
+    if (!target || target.closest('input, textarea, select, button, summary, dialog, [contenteditable], [data-board-surface], [role="slider"], .workspace-chrome')) return;
     const point = event.touches[0];
     // Preserve OS/browser back gestures at the very edges.
     if (point.clientX < 24 || point.clientX > window.innerWidth - 24) return;
@@ -45,7 +45,8 @@
     if (!initial || workspace.hidden || document.querySelector('dialog[open]')) return;
     const point = Array.from(event.changedTouches).find(touch => touch.identifier === initial.id);
     if (!point || window.getSelection()?.toString()) return;
-    const tabs = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const opened = Array.from(document.querySelectorAll('#workspace-tabs a[href^="#"]'));
+    const tabs = opened.length > 1 ? opened : Array.from(nav.querySelectorAll('a[href^="#"]'));
     const current = tabs.findIndex(tab => tab.getAttribute('aria-current') === 'page');
     const next = nextIndex(current, tabs.length, point.clientX - initial.x,
       point.clientY - initial.y, performance.now() - initial.time);
